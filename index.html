@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toppo Digital Creation - Content Strategy Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #4267B2; /* Facebook blue */
+            --secondary: #1877F2; /* Facebook lighter blue */
+            --accent: #FF6B6B;
+            --light: #F5F7FA;
+            --dark: #1E2A38;
+            --text: #333333;
+            --text-light: #666666;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background: linear-gradient(rgba(66, 103, 178, 0.9), rgba(24, 119, 242, 0.9)), url('https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            background-color: var(--primary);
+            color: white;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        
+        .feature-content {
+            padding: 25px;
+        }
+        
+        .feature-content h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* Trending Section */
+        .trending {
+            padding: 4rem 0;
+            background-color: var(--light);
+        }
+        
+        .trending-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .trend-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .trend-header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .trend-header i {
+            font-size: 1.5rem;
+        }
+        
+        .trend-content {
+            padding: 20px;
+        }
+        
+        .trend-list {
+            list-style: none;
+        }
+        
+        .trend-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .trend-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .trend-list i {
+            color: var(--secondary);
+        }
+        
+        /* Content Generator */
+        .generator {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .generator-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.2);
+        }
+        
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+        }
+        
+        /* Learning Section */
+        .learning {
+            padding: 4rem 0;
+            background-color: var(--light);
+        }
+        
+        .learning-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .learning-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .learning-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .learning-content {
+            padding: 25px;
+        }
+        
+        .learning-content h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .learning-content a {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--secondary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .learning-content a:hover {
+            color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fab fa-facebook-square"></i>
+                    <h1>Toppo Digital Creation</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#trending">Trending</a></li>
+                        <li><a href="#generator">Content Generator</a></li>
+                        <li><a href="#learning">Learning</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Boost Your Facebook Content Strategy</h2>
+            <p>Discover trending content ideas, get personalized recommendations, and learn how to create engaging posts and reels that grow your audience.</p>
+            <a href="#generator" class="cta-button">Get Content Ideas</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>What We Offer</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Trend Analysis</h3>
+                        <p>Stay updated with the latest Facebook content trends and algorithm changes to maximize your reach.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Content Ideas</h3>
+                        <p>Generate personalized content ideas based on your niche and audience preferences.</p>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Learning Resources</h3>
+                        <p>Access tutorials, guides, and best practices for creating engaging Facebook content.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Section -->
+    <section class="trending" id="trending">
+        <div class="container">
+            <div class="section-title">
+                <h2>Current Facebook Trends</h2>
+            </div>
+            <div class="trending-container">
+                <div class="trend-card">
+                    <div class="trend-header">
+                        <i class="fas fa-video"></i>
+                        <h3>Reels Trends</h3>
+                    </div>
+                    <div class="trend-content">
+                        <ul class="trend-list">
+                            <li><i class="fas fa-check"></i> Quick tutorials (under 30 seconds)</li>
+                            <li><i class="fas fa-check"></i> Behind-the-scenes content</li>
+                            <li><i class="fas fa-check"></i> Interactive polls and questions</li>
+                            <li><i class="fas fa-check"></i> Day-in-the-life snippets</li>
+                            <li><i class="fas fa-check"></i> Trending audio challenges</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="trend-card">
+                    <div class="trend-header">
+                        <i class="fas fa-image"></i>
+                        <h3>Post Trends</h3>
+                    </div>
+                    <div class="trend-content">
+                        <ul class="trend-list">
+                            <li><i class="fas fa-check"></i> Carousel posts with tips</li>
+                            <li><i class="fas fa-check"></i> User-generated content showcases</li>
+                            <li><i class="fas fa-check"></i> Interactive stories with polls</li>
+                            <li><i class="fas fa-check"></i> Infographics with valuable data</li>
+                            <li><i class="fas fa-check"></i> "Ask me anything" sessions</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="trend-card">
+                    <div class="trend-header">
+                        <i class="fas fa-users"></i>
+                        <h3>Engagement Boosters</h3>
+                    </div>
+                    <div class="trend-content">
+                        <ul class="trend-list">
+                            <li><i class="fas fa-check"></i> Run weekly Q&A sessions</li>
+                            <li><i class="fas fa-check"></i> Share customer testimonials</li>
+                            <li><i class="fas fa-check"></i> Create Facebook groups</li>
+                            <li><i class="fas fa-check"></i> Host live events</li>
+                            <li><i class="fas fa-check"></i> Collaborate with other creators</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Generator -->
+    <section class="generator" id="generator">
+        <div class="container">
+            <div class="section-title">
+                <h2>Content Idea Generator</h2>
+            </div>
+            <div class="generator-container">
+                <form id="contentForm">
+                    <div class="form-group">
+                        <label for="niche">Your Content Niche</label>
+                        <select id="niche" class="form-control" required>
+                            <option value="">Select your niche</option>
+                            <option value="lifestyle">Lifestyle & Personal</option>
+                            <option value="education">Education & Tutorials</option>
+                            <option value="entertainment">Entertainment & Comedy</option>
+                            <option value="business">Business & Marketing</option>
+                            <option value="health">Health & Fitness</option>
+                            <option value="food">Food & Cooking</option>
+                            <option value="travel">Travel & Adventure</option>
+                            <option value="tech">Technology & Gadgets</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contentType">Content Type</label>
+                        <select id="contentType" class="form-control" required>
+                            <option value="">Select content type</option>
+                            <option value="reel">Reel/Short Video</option>
+                            <option value="post">Image Post</option>
+                            <option value="story">Story</option>
+                            <option value="live">Live Video</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="goal">Content Goal</label>
+                        <select id="goal" class="form-control" required>
+                            <option value="">Select your goal</option>
+                            <option value="engagement">Increase Engagement</option>
+                            <option value="followers">Gain Followers</option>
+                            <option value="awareness">Brand Awareness</option>
+                            <option value="sales">Drive Sales/Conversions</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Generate Ideas</button>
+                </form>
+                <div class="result" id="result">
+                    <h3>Your Content Ideas</h3>
+                    <div id="ideaOutput"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Section -->
+    <section class="learning" id="learning">
+        <div class="container">
+            <div class="section-title">
+                <h2>Learning Resources</h2>
+            </div>
+            <div class="learning-grid">
+                <div class="learning-card">
+                    <div class="learning-img" style="background-image: url('https://images.unsplash.com/photo-1616469829581-73993eb86b02?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="learning-content">
+                        <h3>Creating Engaging Reels</h3>
+                        <p>Learn the secrets to creating Facebook Reels that capture attention and drive engagement.</p>
+                        <a href="#">Read Guide <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="learning-card">
+                    <div class="learning-img" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="learning-content">
+                        <h3>Facebook Algorithm Explained</h3>
+                        <p>Understand how the Facebook algorithm works and how to optimize your content for it.</p>
+                        <a href="#">Read Guide <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="learning-card">
+                    <div class="learning-img" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="learning-content">
+                        <h3>Growing Your Audience</h3>
+                        <p>Strategies to organically grow your Facebook page and build a loyal community.</p>
+                        <a href="#">Read Guide <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="resources">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Toppo Digital Creation</h3>
+                    <p>Your partner in creating engaging Facebook content that connects with your audience and drives growth.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#trending">Trending</a></li>
+                        <li><a href="#generator">Content Generator</a></li>
+                        <li><a href="#learning">Learning</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Facebook Creator Studio</a></li>
+                        <li><a href="#">Content Planning Templates</a></li>
+                        <li><a href="#">Analytics Guide</a></li>
+                        <li><a href="#">Hashtag Strategy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:info@toppodigital.com">info@toppodigital.com</a></li>
+                        <li><a href="#">Feedback</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Toppo Digital Creation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Content Idea Generator
+        document.getElementById('contentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const niche = document.getElementById('niche').value;
+            const contentType = document.getElementById('contentType').value;
+            const goal = document.getElementById('goal').value;
+            
+            if (!niche || !contentType || !goal) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Content ideas based on selections
+            const ideas = {
+                lifestyle: {
+                    reel: [
+                        "A day in your life condensed into 30 seconds",
+                        "Your morning routine with trending audio",
+                        "5 things that make you happy this week",
+                        "Transformation: from messy to organized space"
+                    ],
+                    post: [
+                        "Carousel: My top 5 productivity tips",
+                        "Share a personal story with a meaningful photo",
+                        "Ask your audience about their weekend plans",
+                        "Before/after of a recent project"
+                    ],
+                    story: [
+                        "Poll: Which outfit should I wear?",
+                        "Q&A about your daily habits",
+                        "Share a behind-the-scenes moment",
+                        "Countdown to an event or launch"
+                    ],
+                    live: [
+                        "Live Q&A about lifestyle choices",
+                        "Room/house tour",
+                        "Trying a new recipe or product",
+                        "Planning session for the week ahead"
+                    ]
+                },
+                education: {
+                    reel: [
+                        "Quick tip in your area of expertise",
+                        "Myth vs fact in 30 seconds",
+                        "3 things beginners should know",
+                        "Common mistake and how to fix it"
+                    ],
+                    post: [
+                        "Infographic with key statistics",
+                        "Step-by-step guide in carousel format",
+                        "Share a resource that helped you learn",
+                        "Case study with visuals"
+                    ],
+                    story: [
+                        "Quiz: Test your knowledge",
+                        "Ask me anything about your field",
+                        "Share a learning resource",
+                        "Progress update on a skill you're learning"
+                    ],
+                    live: [
+                        "Tutorial on a specific topic",
+                        "Interview with another expert",
+                        "Answering audience questions",
+                        "Workshop on a skill"
+                    ]
+                },
+                // Additional niches would be defined here...
+            };
+            
+            // Default ideas if niche not in our database
+            const defaultIdeas = {
+                reel: [
+                    "Create a tutorial related to your niche",
+                    "Share a transformation or before/after",
+                    "Answer a common question in your field",
+                    "Show behind-the-scenes of your process"
+                ],
+                post: [
+                    "Share a valuable tip for your audience",
+                    "Ask an engaging question to spark conversation",
+                    "Showcase your work or product",
+                    "Share a testimonial or success story"
+                ],
+                story: [
+                    "Poll your audience on a relevant topic",
+                    "Share a quick tip or hack",
+                    "Ask for opinions on a decision",
+                    "Tease upcoming content"
+                ],
+                live: [
+                    "Q&A session with your audience",
+                    "Demonstration of your process",
+                    "Collaboration with another creator",
+                    "Behind-the-scenes of your work"
+                ]
+            };
+            
+            // Get appropriate ideas
+            let contentIdeas = ideas[niche] ? ideas[niche][contentType] : defaultIdeas[contentType];
+            
+            // Display the ideas
+            const output = document.getElementById('ideaOutput');
+            output.innerHTML = '';
+            
+            contentIdeas.forEach(idea => {
+                const ideaElement = document.createElement('div');
+                ideaElement.classList.add('idea-item');
+                ideaElement.innerHTML = `<p><i class="fas fa-lightbulb"></i> ${idea}</p>`;
+                output.appendChild(ideaElement);
+            });
+            
+            // Show the result section
+            document.getElementById('result').classList.add('show');
+            
+            // Scroll to results
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
